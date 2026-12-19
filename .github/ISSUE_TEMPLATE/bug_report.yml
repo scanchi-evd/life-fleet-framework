@@ -1,0 +1,27 @@
+name: Bug report or broken doc
+description: Report a bug, broken link, unclear step, or edge case in the framework
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: file_or_section
+    attributes:
+      label: File or section
+      description: Which doc, template, playbook, setup, or module did you hit this in?
+      placeholder: e.g. setups/dual-source-telemetry.md or framework/life-fleet-framework.md
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened?
+      description: Describe the bug, broken link, gap, or unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: suggested_fix
+    attributes:
+      label: Suggested fix or improvement (optional)
+      description: If you have an idea for how to make this sharper or safer, share it here.
+    validations:
+      required: false
