@@ -1,6 +1,7 @@
 # {{TEAM_NAME}} LESSONS (read before consequential or stuck tasks)
 
 Format: rule (incident date). Details in `incidents.md`. Pruned in the weekly CoS review.
+Tags (for new or replaced rules): `- [L-XXX | scope: <area> | supersedes: L-YYY] rule (date)`, e.g. `scope: orders` or `scope: billing`; mark a replaced rule `[SUPERSEDED by L-XXX]` in place (or move it to an archive section), never overwrite it silently; the weekly lint checks for conflicting active rules in the same scope.
 
 Starter rules below are generic operating defaults. Replace or extend them with rules from your own incidents.
 

@@ -1,6 +1,7 @@
 # {{TEAM_NAME}} wiki index (read FIRST on every query; one line per page; updated YYYY-MM-DD)
 
 Schema: [AGENTS.md](AGENTS.md). Log: [log.md](log.md). Dashboard: [dashboard.md](dashboard.md).
+Read map: specialists read only `index.md` + their lane page + lessons whose `scope` matches the task; Chief of Staff and Critic read across lanes.
 
 | Page | Owner | One line |
 |---|---|---|

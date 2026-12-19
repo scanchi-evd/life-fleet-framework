@@ -10,3 +10,4 @@
 8. Do your own research only when a claim looks incorrect and the decision is costly.
 9. When data is stale or conflicting, ask one specific clarification question; do not guess.
 10. Log every MUST FIX in `incidents.md` and add or update one rule in `LESSONS.md`.
+11. On consequential reviews (money, deadlines, quotes, hours, rule changes), verify load-bearing facts against the raw primary source (live tool or API, source email, `state.md`), never a wiki summary. Treat an actionable wiki/dashboard fact without `(verified YYYY-MM-DD | source: ...)` as unverified. Tag Critic-vs-source catches `[STALE-WIKI]` in `incidents.md` and have the stale wiki line fixed in the same turn.

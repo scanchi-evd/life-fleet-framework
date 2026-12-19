@@ -15,6 +15,7 @@ Check and fix or assign:
 - dead deadlines: past dates still listed as open
 - pages with no owner
 - secret patterns: passwords, tokens, codes, runs of digits
+- actionable facts that lack a `(verified YYYY-MM-DD | source: ...)` tag
 
 Log `## [date] lint | ...` in `wiki/log.md`.
 
@@ -22,6 +23,7 @@ Log `## [date] lint | ...` in `wiki/log.md`.
 - Merge duplicate rules; keep the earliest and latest dates.
 - Remove rules that do not apply anymore, noting why in `incidents.md`.
 - Keep `LESSONS.md` under about 60 lines of rules.
+- Check for conflicting active rules in the same `scope`; mark replaced rules `[SUPERSEDED by L-XXX]` rather than overwriting them.
 - Close incidents that are fixed and verified.
 
 ## 4. Fleet cleanup

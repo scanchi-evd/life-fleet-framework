@@ -30,7 +30,7 @@ Question for Critic: <optional, specific>
 ```
 
 ## What Critic checks
-See [`lessons/review-criteria.md`](../lessons/review-criteria.md): facts and math, corner cases, stale data, assumed approvals, stated preferences, public and local alternatives, fit with standing goals.
+See [`lessons/review-criteria.md`](../lessons/review-criteria.md): facts and math, corner cases, stale data, assumed approvals, stated preferences, public and local alternatives, fit with standing goals. On consequential reviews, Critic verifies load-bearing facts against the raw primary source, not a wiki summary, and tags mismatches `[STALE-WIKI]` in `incidents.md`.
 
 ## Verdicts
 | Verdict | Meaning | CoS next step |

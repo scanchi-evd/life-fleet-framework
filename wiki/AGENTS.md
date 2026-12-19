@@ -14,6 +14,8 @@ Pattern (Karpathy, "LLM Wiki"): three layers.
 
 Two special files: `index.md` (catalog, one line per page, read FIRST on every query) and `log.md` (append-only, `## [YYYY-MM-DD] op | title`, where op is one of ingest, query, lint, reorg, fix).
 
+Read map (guidance only, no permission tooling): specialists read only `index.md` + their lane page + lessons whose `scope` matches the task; Chief of Staff and Critic read across lanes.
+
 ## Layout
 ```
 {{TEAM_NAME}}-wiki/
@@ -37,6 +39,7 @@ List here any paths that skills, routine prompts, or agent profiles refer to by 
 - Every fact carries a date. Unknown = write `unknown`. Never invent, never guess.
 - Never write passwords, codes, PINs, full account, card, policy, or order numbers (last 4 at most), or full phone numbers. Point to where the value lives.
 - Supersede, don't erase: when a fact changes, update Current state and add a History line with the date and reason.
+- Actionable wiki/dashboard facts carry `(verified YYYY-MM-DD | source: ...)`; a fact without it is treated as `unverified`.
 - One writer per page: the owner lane. Others append a `Proposed:` line under History or tell CoS. CoS owns cross-cutting pages and merges.
 - Keep pages under about 120 lines. Prefer editing to adding.
 
@@ -54,7 +57,7 @@ Routine runs cannot message agents: do the ingest yourself or wake your parent (
 3. If the answer is a reusable synthesis, file it back as a page edit and log `query`.
 
 ## Lint (weekly, inside the weekly review, about 10 minutes)
-Check for: contradictions between pages or against raw sources; stale as-of dates (older than 14 days on live numbers); orphan pages not in `index.md`; dead deadlines (past dates still listed as open); missing owners; secret patterns (passwords, tokens, runs of digits). Log `## [date] lint | ...` with findings, then fix or assign. Prune `LESSONS.md` in the same pass.
+Check for: contradictions between pages or against raw sources; stale as-of dates (older than 14 days on live numbers); orphan pages not in `index.md`; dead deadlines (past dates still listed as open); missing owners; secret patterns (passwords, tokens, runs of digits); conflicting active `LESSONS.md` rules in the same `scope`; actionable facts lacking a verified tag. Log `## [date] lint | ...` with findings, then fix or assign. Prune `LESSONS.md` in the same pass.
 
 ## Usage rules
 - No agent reads raw dumps (large csv, json, or exports) unless the wiki points there.
