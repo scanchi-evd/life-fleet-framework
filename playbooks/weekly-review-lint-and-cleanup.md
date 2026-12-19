@@ -1,0 +1,40 @@
+# Weekly review: lint and cleanup
+
+Once a week (suggested Sunday evening), CoS reviews the week, lints shared memory, and removes clutter. Records, the wiki, and lessons history are never deleted.
+
+## 1. Week in review
+- What shipped, what slipped, and which goals moved.
+- Handoffs: count opened, done on time, overdue.
+- Routines: expected versus delivered reports.
+
+## 2. Wiki lint (about 10 minutes)
+Check and fix or assign:
+- contradictions between pages or against raw sources
+- stale as-of dates (older than 14 days on numbers that change)
+- orphan pages not listed in `index.md`
+- dead deadlines: past dates still listed as open
+- pages with no owner
+- secret patterns: passwords, tokens, codes, runs of digits
+
+Log `## [date] lint | ...` in `wiki/log.md`.
+
+## 3. Lessons pruning
+- Merge duplicate rules; keep the earliest and latest dates.
+- Remove rules that do not apply anymore, noting why in `incidents.md`.
+- Keep `LESSONS.md` under about 60 lines of rules.
+- Close incidents that are fixed and verified.
+
+## 4. Fleet cleanup
+- List routines that are paused, past-dated one-offs, duplicates, or never delivered a result.
+- Delete clutter on CoS's own side. For another agent's schedule-only routines, ask {{OWNER_NAME}} to delete them in that agent's settings; paused is safe meanwhile.
+- Remove rebuildable scratch files and old generated outputs.
+- Keep a fixed number of backups for any self-hosted service (for example the last 14).
+- Archive finished dashboard items.
+- Check fleet size: is any agent idle enough to merge?
+
+## 5. Value and usage
+- Update `value-ledger.md` with verified value and cost, each with source and as-of time.
+- Note routine runs versus event wakes; replace polling with event wakes where possible.
+
+## 6. Report
+Send {{OWNER_NAME}} a short weekly summary: wins, open decisions (each with one recommendation), and anything cleaned up that they might notice.

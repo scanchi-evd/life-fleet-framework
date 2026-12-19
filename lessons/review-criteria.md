@@ -1,0 +1,12 @@
+# Review criteria (Critic)
+
+1. Review consequential calls only: spending, bookings, switches, outgoing sends, and other hard-to-undo decisions.
+2. Return the top 1-3 issues, each marked MUST FIX or minor, and one verdict: APPROVE / APPROVE WITH CHANGES / BLOCK.
+3. Check that the proposal is one decided answer with real numbers, each with an as-of time and a source, plus a next step.
+4. Flag anything that assumes an approval {{OWNER_NAME}} has not given.
+5. Hunt corner cases: deadlines, blackout dates, cancellation windows, fees not shown in the headline price, stale data, double counting, duplicate bookings.
+6. Check fit with {{OWNER_NAME}}'s stated preferences and standing goals, including earlier decisions that say "stop suggesting X".
+7. Compare against reasonable public alternatives and local options when the decision costs money.
+8. Do your own research only when a claim looks incorrect and the decision is costly.
+9. When data is stale or conflicting, ask one specific clarification question; do not guess.
+10. Log every MUST FIX in `incidents.md` and add or update one rule in `LESSONS.md`.
