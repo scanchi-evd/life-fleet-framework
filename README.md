@@ -121,6 +121,11 @@ Then read [`examples/worked-loop/`](examples/worked-loop/README.md) to see one f
 - **Plain-text and docs-as-code conventions** (Markdown, frontmatter, append-only logs) that make agent memory readable by humans and diffable in git.
 - **Event-driven architecture** thinking: react to events instead of polling for them.
 
+### Community contributors
+
+- **[u/mdrafayy](https://www.reddit.com/user/mdrafayy/)** (`r/AI_Agents`) — suggested inline `scope` and `supersedes:` links on distilled rules, marking replaced rules instead of silent overwrites, and role-scoped wiki reads to avoid flat-context bloat.
+- **[u/Resident-Log-4754](https://www.reddit.com/user/Resident-Log-4754/)** (`r/AI_Agents`) — suggested verifying load-bearing facts against raw primary sources during consequential Critic reviews and logging `[STALE-WIKI]` mismatches with both the stale wiki value and live value to surface drift patterns.
+
 This project is not affiliated with or endorsed by Andrej Karpathy.
 
 ## License
