@@ -13,7 +13,7 @@ Read lessons/LESSONS.md, wiki/dashboard.md, lessons/handoffs.md, and today's nig
 Include only:
 1. Decisions or approvals needed from {{OWNER_NAME}}: one line each, with one recommendation and the exact ask.
 2. Tomorrow: the first event, anything to prepare tonight, and deadlines in the next 48 hours.
-3. Misses: any expected report or handoff that did not arrive today, with what was done about it.
+3. Misses: any expected report or handoff that did not arrive today, with what was done about it. Include any routine that ran but left no expected output, and any shared task left stuck.
 4. Drafts ready for review: list them with where to find them.
 
 Leave out internal fixes that were already applied and anything already resolved.
