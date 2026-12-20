@@ -24,6 +24,7 @@ Log `## [date] lint | ...` in `wiki/log.md`.
 - Remove rules that do not apply anymore, noting why in `incidents.md`.
 - Keep `LESSONS.md` under about 60 lines of rules.
 - Check for conflicting active rules in the same `scope`; mark replaced rules `[SUPERSEDED by L-XXX]` rather than overwriting them.
+- After any schema or format upgrade, confirm older rules and wiki entries were migrated into the new format in place: every original fact and date preserved, existing IDs stable, pre-migration backup kept, zero data loss verified against it.
 - Close incidents that are fixed and verified.
 
 ## 4. Fleet cleanup

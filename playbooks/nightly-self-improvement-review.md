@@ -32,6 +32,8 @@ For each item Critic returns: root cause, MUST FIX or minor, and a proposed fix 
 
 Fixes stay inside the team's own tools. Anything that spends, sends, or changes an external account or setting waits for {{OWNER_NAME}}'s OK.
 
+If a fix changes a schema or format (lesson tags, wiki fact stamps, flagged-rule tags), migrate existing entries backward-compatibly: back up first, move existing rules, wiki entries, and flagged items into the new format in place while preserving every original fact and date, keep existing IDs stable, and verify zero data loss against the backup.
+
 ## 4. Surface only what needs the owner
 The nightly brief lists only items that need {{OWNER_NAME}}'s decision or action, each as one line with the exact ask. Internal fixes are not listed unless {{OWNER_NAME}} asked to see them.
 
