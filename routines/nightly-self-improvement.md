@@ -13,6 +13,7 @@ Timezone: {{TIMEZONE}} ({{TZ_ABBR}}). Do this work yourself.
 2. Review each item. If Critic's review is available to you in this run, use it; otherwise apply lessons/review-criteria.md yourself and mark the review as self-reviewed. For each item: root cause, MUST FIX or minor, and the file to change.
 3. Apply fixes inside the team's own tools: append incidents, add or update LESSONS.md rules, correct wiki pages, edit skills or routine prompts, update agent notes. After editing any routine, read back its next run.
 4. Do not spend, send, or change external accounts or settings. Collect items that need {{OWNER_NAME}}'s OK for the nightly brief.
+   For flagged human rules headed to the brief: tag each one (a rule or preference set by {{OWNER_NAME}} that was drifted from or still needs a decision) as `(flagged Nx, since YYYY-MM-DD)`, where N is the number of times it has been flagged and the date is its first flag. Sort flagged human rules by highest repeat count first, then oldest `since` date, so recurring drift outranks a one-off and the brief does not become a graveyard. If a flagged rule reaches 3 or more flags, or has gone 14 or more days since its first flag without being resolved, surface it for an explicit retire or keep decision from {{OWNER_NAME}}.
 5. Append to wiki/log.md: "## [YYYY-MM-DD] fix | nightly review" with counts: gathered, MUST FIX, fixed, waiting on owner.
 6. Stay silent unless a fix failed.
 ```

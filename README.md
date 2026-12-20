@@ -124,7 +124,7 @@ Then read [`examples/worked-loop/`](examples/worked-loop/README.md) to see one f
 ### Community contributors
 
 - **[u/mdrafayy](https://www.reddit.com/user/mdrafayy/)** (`r/AI_Agents`) — suggested inline `scope` and `supersedes:` links on distilled rules, marking replaced rules instead of silent overwrites, and role-scoped wiki reads to avoid flat-context bloat.
-- **[u/Resident-Log-4754](https://www.reddit.com/user/Resident-Log-4754/)** (`r/AI_Agents`) — suggested verifying load-bearing facts against raw primary sources during consequential Critic reviews and logging `[STALE-WIKI]` mismatches with both the stale wiki value and live value to surface drift patterns.
+- **[u/Resident-Log-4754](https://www.reddit.com/user/Resident-Log-4754/)** ([`r/AI_Agents` thread](https://www.reddit.com/r/AI_Agents/comments/1yoztsq/how_i_structure_a_personal_multiagent_fleet/)) — suggested verifying load-bearing facts against raw primary sources during consequential Critic reviews and logging `[STALE-WIKI]` mismatches with both the stale wiki value and live value to surface drift patterns; and suggested tagging flagged human rules in the brief with an age and repeat count, `(flagged Nx, since YYYY-MM-DD)`, ranked by repeat count and then age, so recurring drift outranks a one-off and the brief does not become a graveyard.
 
 This project is not affiliated with or endorsed by Andrej Karpathy.
 

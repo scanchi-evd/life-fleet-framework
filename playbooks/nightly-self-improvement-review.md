@@ -35,5 +35,7 @@ Fixes stay inside the team's own tools. Anything that spends, sends, or changes 
 ## 4. Surface only what needs the owner
 The nightly brief lists only items that need {{OWNER_NAME}}'s decision or action, each as one line with the exact ask. Internal fixes are not listed unless {{OWNER_NAME}} asked to see them.
 
+Tag each flagged human rule (a rule or preference set by {{OWNER_NAME}} that was drifted from or still needs a decision) as `(flagged Nx, since YYYY-MM-DD)`, where N is the number of times it has been flagged and the date is its first flag. Sort flagged human rules by highest repeat count first, then oldest `since` date, so recurring drift outranks a one-off and the brief does not become a graveyard. If a flagged rule reaches 3 or more flags, or has gone 14 or more days since its first flag without being resolved, surface it for an explicit retire or keep decision from {{OWNER_NAME}}.
+
 ## Output record
 Append to `wiki/log.md`: `## [YYYY-MM-DD] fix | nightly review` with counts (items gathered, MUST FIX, fixed, waiting on owner).
