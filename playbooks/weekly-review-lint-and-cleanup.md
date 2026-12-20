@@ -25,6 +25,7 @@ Log `## [date] lint | ...` in `wiki/log.md`.
 - Keep `LESSONS.md` under about 60 lines of rules.
 - Check for conflicting active rules in the same `scope`; mark replaced rules `[SUPERSEDED by L-XXX]` rather than overwriting them.
 - After any schema or format upgrade, confirm older rules and wiki entries were migrated into the new format in place: every original fact and date preserved, existing IDs stable, pre-migration backup kept, zero data loss verified against it.
+- Check flagged human rules: each carries `(flagged Nx, since YYYY-MM-DD | cause: <bucket>)`, and any rule at 3+ flags or 14+ days unresolved was judged by cause, not by raw count alone (a `flaky-source` repeat means fixing the source, not retiring the rule). After any flagged-rule tag change, confirm older flagged items were migrated in place with every original fact and date preserved.
 - Close incidents that are fixed and verified.
 
 ## 4. Fleet cleanup
