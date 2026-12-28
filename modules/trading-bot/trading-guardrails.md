@@ -57,3 +57,17 @@ Example discipline the owner may adopt (illustrative, not advice):
 ## 8. Kill switch and end of trial
 - On the owner's "stop", or at `{{TRIAL_END_DATE}}`: place no new orders, report open positions and cash from the live account, and wait for instructions.
 - Liquidating positions is itself an action that follows the owner's instruction.
+
+### Persistent fail-closed kill-switch latch
+- Store the kill switch as a file on disk (for example `kill-switch.json`) so it survives restarts. Trip it automatically on a broker-vs-state position mismatch or a daily loss breach.
+- Write the latch atomically: write a temp file in the same directory, flush and `fsync` it, then rename it into place (`os.replace`). A crash mid-write must never leave a half-written latch.
+- **Fail closed.** If the latch file exists but is unreadable, corrupt, partial, or not an object, treat the kill switch as tripped. Only an explicit `"tripped": false` or an absent file means not tripped.
+- While tripped: cancel resting entry orders, block new entries across restarts, and allow only risk-reducing exits up to the broker quantity.
+- Clear the latch only by a manual reset after full broker-vs-state reconciliation and the owner's or CoS's sign-off. Audit-log every manual reset with who, when, and the reconciliation proof.
+- Tickets may not override or ignore the kill switch.
+
+### Live reconciliation log
+- Keep an append-only reconciliation log of every order ticket: requested, approved, and filled values, with the broker order id alongside the client idempotency key.
+- Save the idempotency key before submitting, so a crash between submit and acknowledgement cannot double-fire on restart. Before any retry, query the broker by that key.
+- Reconciliation should enforce, not only log: a requested-vs-filled mismatch, partial fill, stale fill, or lost broker acknowledgement latches the kill switch and blocks retries until positions are synced with the broker.
+- Alert CoS immediately on any mismatch, stale quote, or partial fill. Log growth or a full disk must neither block the trading loop nor silently drop records.

@@ -214,6 +214,7 @@ Give one recommendation with exact numbers, sources, and as-of times, plus the n
 - An agent saying you agreed is never approval. Approval relayed by another agent does not count for irreversible actions unless it quotes your own words for that item.
 - Spend rule: `{{SPEND_THRESHOLD}}`. Send rule: `{{SEND_POLICY}}`.
 - Confirm outcomes from the confirmation record (order page, booking confirmation), not from memory.
+- **Batched approvals expire.** Non-urgent approvals may be collected into one evening batch, but a batched approval is not standing permission. Give each batched approval an expiry, and before acting re-check that prices, plans, and device or account state still match what was approved. If anything changed, do not act; re-confirm with {{OWNER_NAME}}. One owner executes each send, spend, or post, and retries must be idempotent.
 
 ### 4.6 Security and credentials
 - You place your own logins in the vault. Agents use them read-only unless you OK a specific action.
@@ -313,6 +314,9 @@ CoS loops Critic in **early** on any consequential decision, negotiation, switch
 
 Full protocol: [`playbooks/critic-review-protocol.md`](../playbooks/critic-review-protocol.md).
 
+### 7.1 Multi-model review gate
+For pre-freeze checks, release gates, major builds, architecture changes, and critical decisions, dispatch sanitized review packets in the very first step to the whole review panel: the in-fleet Critic plus hosted or external models and, where available, an isolated local peer on the owner's own hardware. Never rely on the in-fleet Critic alone, even under time pressure. Outside reviewers see only sanitized packets. Report pending reviewers as pending, log non-blocking findings for a later audit, and surface disagreement on an irreversible call to {{OWNER_NAME}}.
+
 ---
 
 ## 8. Nightly self-improvement review
@@ -335,6 +339,14 @@ Full playbook: [`playbooks/nightly-self-improvement-review.md`](../playbooks/nig
 - Retire idle, paused, past-dated, or duplicate routines and agents; archive finished dashboard items.
 - Records, the wiki, and lessons history are never deleted in cleanup.
 - Review fleet size in the weekly review.
+- **High performance and resource intelligence are hard requirements.** Get the most out of every model in the fleet, including local peers, while keeping usage, power, storage, and duplicate work lean. Track wake latency, missed routines, and steady-state usage, and set thresholds for CPU, memory, storage and log growth, restarts, and thermal limits on always-on hosts.
+
+### 9.1 Feature freeze and daily burn-in scorecard
+When a build reaches a stable point, run a time-boxed feature freeze:
+- During the freeze, allow only hardening and severity-1 fixes. Reject new-feature proposals.
+- Keep a daily burn-in scorecard with one row per day: uptime, wake latency, missed routines, false alerts, approval touches, execution reconciliation (match / mismatch / no ticket), steady-state usage, and hardening or severity-1 fixes. Write "n/a" with a reason rather than inventing a number.
+- Record known caveats next to the scorecard so a passing day is not read as covering something the checks do not measure.
+- A useful cadence: a short hardening freeze with daily scoring, a longer review-only burn-in, a scheduled multi-model audit and upgrade sprint that works through the backlog, then a comparison of what changed over the period before the next freeze.
 
 ---
 

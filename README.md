@@ -112,6 +112,9 @@ Then read [`examples/worked-loop/`](examples/worked-loop/README.md) to see one f
 5. **Silence is the worst outcome.** A stuck agent reports the exact blocker within 15 minutes.
 6. **Write it down once.** Mistakes become incidents, incidents become rules, rules get pruned weekly.
 7. **Stay lean.** Add an agent or routine only when an existing one cannot do the job.
+8. **Review gates use the whole panel.** Pre-freeze checks, release gates, major builds, and architecture changes go to the in-fleet Critic plus hosted or external models and an isolated local peer, dispatched first; never one reviewer alone.
+9. **Batched approvals expire.** Re-check expiry and current state before acting on an approval collected earlier.
+10. **High performance, resource intelligence.** Get the most out of every model while keeping usage, power, and storage lean, and measure it on a daily burn-in scorecard during a feature freeze.
 
 ---
 

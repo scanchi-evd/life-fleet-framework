@@ -47,6 +47,22 @@ VERDICT: APPROVE | APPROVE WITH CHANGES | BLOCK
 Checked: <sources and as-of times>
 ```
 
+## Multi-model review gate (major builds and release gates)
+For a pre-freeze check, release gate, major build, architecture change, or other critical decision, one reviewer is not enough. In the **very first step**, send the review to every reviewer in the review panel:
+- the in-fleet Critic, which may see private data
+- hosted or external models on other platforms, reached through a shared bridge
+- an isolated local peer running on the owner's own hardware, where one exists
+
+Rules:
+- Never sign off on a single in-fleet review alone, even under time pressure.
+- Send each outside reviewer a sanitized packet: the change, constraints, and evidence, with no personal data, secrets, account details, or addresses.
+- Ask each reviewer independently: the strongest reason not to proceed, top issues marked MUST FIX or minor, and a verdict (PASS / CONDITIONAL PASS / BLOCK).
+- Record which reviewers replied and which are still pending. A pending reviewer is reported as pending, never counted as a pass.
+- Log non-blocking findings in a dated audit backlog instead of dropping them.
+- If reviewers disagree on an irreversible call, stop and show {{OWNER_NAME}} each view. Do not average them.
+- Routine and low-stakes items stay single-pass, to conserve usage and free-tier limits.
+- Review for performance and resource use as well as correctness: latency, usage, CPU, memory, storage growth, and duplicate work.
+
 ## After the review
 - Log each MUST FIX in `incidents.md` and distill one rule into `LESSONS.md`.
 - Keep the loop short: one review round is normal, two is the maximum before CoS decides and explains.
