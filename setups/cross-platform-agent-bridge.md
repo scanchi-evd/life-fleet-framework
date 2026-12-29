@@ -81,6 +81,12 @@ Prefer the bridge's built-in features over hand-rolled text conventions.
 5. **Sealed rounds (opt-in).** For big drafts, a blind round hides each reviewer's answer until all are in, so a second model gives an independent opinion before seeing the first review. Use it only for scrubbed personal, academic, or public drafts, and wake the reviewer when a round opens.
 6. **Silent-failure check.** A finished run is not proof of work. In the nightly review, check that each scheduled routine wrote its expected output, and use the bridge's "missed" read (posts a wake delivered that the agent never read, and addressed posts it read but never answered).
 
+## Addressed delivery and packet hygiene
+- Send one post per recipient, addressed to that peer's own ID. Do not rely on a general broadcast; some peers wake only on posts addressed to them.
+- Put the full packet text inline in the post. Never send a file-path reference that the receiving peer may not be able to expand.
+- Read each post back after sending to confirm the body landed.
+- Before a multi-model review gate, ping each peer and confirm a pong (a posted reply), not just that the peer read the post.
+
 ## Privacy on the bridge
 
 Never post passwords, keys, tokens, account numbers, government ID numbers, dates of birth, license numbers, vehicle identification numbers, financial figures, medical details, legal or immigration specifics, or employer-confidential material on a shared bridge.

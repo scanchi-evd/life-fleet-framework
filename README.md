@@ -93,12 +93,13 @@ Then read [`examples/worked-loop/`](examples/worked-loop/README.md) to see one f
 | [`wiki/`](wiki/AGENTS.md) | Shared LLM Wiki schema and templates: `AGENTS.md`, `index.md`, `dashboard.md`, `log.md`, lane template, team-ops page. |
 | [`lessons/`](lessons/README.md) | Shared lessons memory templates: rules, append-only incidents, handoffs, stuck playbook, review criteria, value ledger. |
 | [`skills/lessons-loop/SKILL.md`](skills/lessons-loop/SKILL.md) | Reusable skill every agent loads before consequential work, when stuck, and after a mistake. |
-| [`playbooks/`](playbooks/critic-review-protocol.md) | Critic review protocol, nightly self-improvement review, weekly lint and cleanup, event wakes over polling, multi-platform delegation. |
+| [`playbooks/`](playbooks/critic-review-protocol.md) | Critic review protocol, nightly self-improvement review, weekly lint and cleanup, event wakes over polling, multi-platform delegation, strength-based model routing, weekly intel, deals, and points scan. |
 | [`routines/`](routines/morning-rundown.md) | Copy-paste routine prompts: morning rundown, nightly brief, nightly self-improvement, weekly review and cleanup, event-wake handler. |
-| [`setups/`](setups/README.md) | Proven setup patterns: dual-source telemetry, smart-home safety gate, cross-platform agent bridge, inbox/calendar and briefings. |
+| [`setups/`](setups/README.md) | Proven setup patterns: dual-source telemetry, smart-home safety gate, cross-platform agent bridge, small local model reviewer guard, inbox/calendar and briefings. |
 | [`modules/trading-bot/`](modules/trading-bot/README.md) | Optional, sandboxed, educational trading-bot module with guardrails and a weekly rule scorecard. |
 | [`examples/worked-loop/`](examples/worked-loop/README.md) | One fictional household cycle: mistake, incident, Critic review, distilled rule, updated routine. |
 | [`EXTENSIONS.md`](EXTENSIONS.md) | Practical ideas to plug into the framework. |
+| [`CHANGELOG.md`](CHANGELOG.md) | Dated list of changes to the framework. |
 | [`LICENSE`](LICENSE) | MIT License. |
 
 ---
@@ -115,6 +116,9 @@ Then read [`examples/worked-loop/`](examples/worked-loop/README.md) to see one f
 8. **Review gates use the whole panel.** Pre-freeze checks, release gates, major builds, and architecture changes go to the in-fleet Critic plus hosted or external models and an isolated local peer, dispatched first; never one reviewer alone.
 9. **Batched approvals expire.** Re-check expiry and current state before acting on an approval collected earlier.
 10. **High performance, resource intelligence.** Get the most out of every model while keeping usage, power, and storage lean, and measure it on a daily burn-in scorecard during a feature freeze.
+11. **Route by strength.** Cross-model peers are the default for general research, writing, and critique, each in its strongest lane, and big outputs get a second-model cross-check.
+12. **Check value before spending.** Every purchase or spend recommendation compares prices, promos, cashback, card offers, gift cards, and points, and shows the savings.
+13. **Reach out by tier.** Proactive messages carry a color tier (Red ASAP, Orange after current work, Yellow end-of-day batch, White FYI, Green done), re-tuned from how you react.
 
 ---
 

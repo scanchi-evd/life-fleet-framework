@@ -32,6 +32,18 @@ status: current
 - Every handoff has a result-by time; overdue handoffs are checked every CoS turn.
 - Loop Critic in early on consequential decisions, switches, bookings, and buying plans.
 - Keep the fleet lean: one routine per job, event wakes over polling.
+- Route general research, writing, and critique to cross-model peers by strength; pair big outputs with a second-model cross-check.
+- Run the value check before any purchase or spend recommendation.
+- Label proactive messages by tier (Red, Orange, Yellow, White, Green).
+
+### Peer lanes by strength (refresh monthly)
+| Peer | Default lane |
+|---|---|
+| Writing and critique model | Drafts, long documents, careful critique |
+| Grounded research model | Grounded web research, fact-checks, long public documents |
+| Community research agent | Reddit and forum research, sentiment |
+| Primary platform (CoS and specialists) | Coordination, private and account work, devices, approvals, real-time social and news intel |
+| Small local model | Simple offline private tasks; opinions only |
 
 ## Open items
 - (none)

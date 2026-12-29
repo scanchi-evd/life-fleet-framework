@@ -37,6 +37,12 @@ flowchart TD
 - **One execution.** Never retry a physical command automatically; read back state and report.
 - **Log** every command: time, device, action, who approved, result.
 
+## Selecting devices: explicit allowlist only
+- **Act on an explicit list of device entities**, written and reviewed ahead of time (for example a named bedtime list). Never select devices by matching room-name keywords or a name pattern across a device class: a room keyword on switches can catch unrelated devices such as appliance or robot-vacuum setting switches that share the room name.
+- **Check each device's friendly name and model before acting.** Model codes in entity names are not self-explanatory; a device that looks like an indoor light may be an outdoor fixture the owner wants left on.
+- **Keep exceptions in the list itself.** If some devices must stay in their current state (for example outdoor lights left on overnight), list them explicitly as excluded rather than relying on a pattern to skip them.
+- After acting, read back every device in the list and every excluded device, and report any that did not reach the intended state.
+
 ## Implementation sketch (pseudocode)
 ```
 def run_command(device, action, confirm=False, approval_ref=None):

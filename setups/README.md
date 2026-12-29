@@ -7,6 +7,7 @@ Proven setup patterns that plug into the Life Fleet Framework. Each one is writt
 | [dual-source-telemetry.md](dual-source-telemetry.md) | Reliable history **and** cheap live snapshots for a connected device or vehicle, without one source's weakness becoming a blind spot. |
 | [smart-home-safety-gate.md](smart-home-safety-gate.md) | Letting agents observe home devices while making sure nothing physical moves without explicit approval. |
 | [cross-platform-agent-bridge.md](cross-platform-agent-bridge.md) | Using a second agent platform for what it is good or cheap at, without losing one coordinator or polling. |
+| [small-local-model-reviewer-guard.md](small-local-model-reviewer-guard.md) | Keeping a small local model from inventing status or reviewing packets it never received, with an eval set to score it. |
 | [inbox-calendar-and-briefings.md](inbox-calendar-and-briefings.md) | A calendar-first daily rhythm: morning rundown, nightly self-improvement, nightly brief, with draft-only external sends. |
 
 Common rules across all setups:

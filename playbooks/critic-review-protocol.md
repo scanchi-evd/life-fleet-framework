@@ -63,6 +63,14 @@ Rules:
 - Routine and low-stakes items stay single-pass, to conserve usage and free-tier limits.
 - Review for performance and resource use as well as correctness: latency, usage, CPU, memory, storage growth, and duplicate work.
 
+### Peer liveness before a multi-model gate
+A reviewer that reads a packet but cannot post a reply looks the same as a slow reviewer. Before dispatching a multi-model gate:
+- **Ping every reviewer and get a pong.** Send each outside reviewer a short addressed ping asking for a reply, and confirm each one actually posts back. A reviewer that reads but does not reply (for example because its hosted-agent settings or a read-only schedule block posting) is not live; fix its settings or report it as unavailable before relying on the gate.
+- **Inline the full packet text.** Put the whole packet in the post body. Never send a file-path reference (for example `$file:`), which outside reviewers may not be able to open and which a small local model may "review" without ever seeing the content.
+- **One addressed post per peer.** Address each post to that peer's own ID, one post per recipient. Unaddressed broadcasts may not wake every peer, and some peers wake only on posts addressed to them. If a task is assigned on a shared board, pair it with a short addressed post naming the task id.
+- **Read each post back** after sending to confirm the body landed.
+- Count only replies that address the actual proposal. For a small local reviewer, count its verdict, never its claims about what was done (see [`setups/small-local-model-reviewer-guard.md`](../setups/small-local-model-reviewer-guard.md)).
+
 ## After the review
 - Log each MUST FIX in `incidents.md` and distill one rule into `LESSONS.md`.
 - Keep the loop short: one review round is normal, two is the maximum before CoS decides and explains.

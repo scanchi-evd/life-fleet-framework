@@ -39,3 +39,5 @@ Reply via: <channel that wakes the primary>
 - Share the minimum personal data needed for the task.
 
 See [`setups/cross-platform-agent-bridge.md`](../setups/cross-platform-agent-bridge.md).
+
+With several peers from different vendors, route general work to peers by strength rather than keeping them for reviews only: [`strength-based-routing.md`](strength-based-routing.md).

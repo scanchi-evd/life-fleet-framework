@@ -187,11 +187,23 @@ Add one for a large, temporary project, and retire it when the project ends.
 - Every message that contains a number carries an as-of time in `{{TZ_ABBR}}`.
 - Proofread dates and years before sending; fix broken tokens in place.
 - Tone: `{{TONE}}`. Shape: `{{ANSWER_STYLE}}`.
+- **Tiered reach-out.** Classify every proactive message to you by urgency, and start it with its label:
+
+| Label | Tier | When it reaches you |
+|---|---|---|
+| 🔴 Red alert | ASAP | Urgent, time-sensitive, money or safety at risk, or blocked on you |
+| 🟠 Orange alert | After current work | Important, but it can wait until you finish what you are doing |
+| 🟡 Yellow alert | End of day | Held for one batched evening summary with decision cards |
+| ⚪ White alert | When free | FYI and ideas |
+| 🟢 Green status | Done | All good, done, or healthy; no action needed |
+
+  Specialists tag every item they send CoS with a tier, and CoS routes it. Treat reaching you as a feedback loop: log each item's tier and your reaction (quick reply, ignored, "why didn't you tell me", "not now", "too many"), and re-tier that kind of item in the nightly review.
 
 ### 4.2 Routing
 - CoS routes each task to the owning lane immediately. Anything beyond a quick answer goes to the owner.
 - One owner per task and one owner per irreversible step.
 - If two lanes could own a task, CoS picks one and notes it in `handoffs.md`.
+- **Route by model strength.** When cross-model peers are available, they are the default for general public research, community research, writing, and critique, not only reviewers at big gates. Match the task to the peer's strength, keep private and account-level work on the primary platform, and pair big outputs with a second-model cross-check. See [`playbooks/strength-based-routing.md`](../playbooks/strength-based-routing.md).
 
 ### 4.3 Handoff format and result-by times
 Every handoff contains: goal, context and constraints, deadline (result-by), and exact output format.
@@ -214,6 +226,7 @@ Give one recommendation with exact numbers, sources, and as-of times, plus the n
 - An agent saying you agreed is never approval. Approval relayed by another agent does not count for irreversible actions unless it quotes your own words for that item.
 - Spend rule: `{{SPEND_THRESHOLD}}`. Send rule: `{{SEND_POLICY}}`.
 - Confirm outcomes from the confirmation record (order page, booking confirmation), not from memory.
+- **Value check before any spend.** Before any purchase, booking, subscription, renewal, or spend recommendation, compare prices across sellers and timing (price history, waiting for a sale), look for verified promo codes and coupons, cashback portals, card-linked offers, and discounted gift cards, and pick the best card for the category or compare paying with points. Show the best combination and how much it saves. You still approve every spend. See [`playbooks/weekly-intel-and-deals-scan.md`](../playbooks/weekly-intel-and-deals-scan.md#mandatory-value-check-before-any-spend).
 - **Batched approvals expire.** Non-urgent approvals may be collected into one evening batch, but a batched approval is not standing permission. Give each batched approval an expiry, and before acting re-check that prices, plans, and device or account state still match what was approved. If anything changed, do not act; re-confirm with {{OWNER_NAME}}. One owner executes each send, spend, or post, and retries must be idempotent.
 
 ### 4.6 Security and credentials
@@ -317,6 +330,8 @@ Full protocol: [`playbooks/critic-review-protocol.md`](../playbooks/critic-revie
 ### 7.1 Multi-model review gate
 For pre-freeze checks, release gates, major builds, architecture changes, and critical decisions, dispatch sanitized review packets in the very first step to the whole review panel: the in-fleet Critic plus hosted or external models and, where available, an isolated local peer on the owner's own hardware. Never rely on the in-fleet Critic alone, even under time pressure. Outside reviewers see only sanitized packets. Report pending reviewers as pending, log non-blocking findings for a later audit, and surface disagreement on an irreversible call to {{OWNER_NAME}}.
 
+Before dispatching, ping every reviewer and confirm a posted pong. Put the full packet text inline (never a file-path reference), send one post per reviewer addressed to that reviewer's own ID, and read each post back. See [peer liveness](../playbooks/critic-review-protocol.md#peer-liveness-before-a-multi-model-gate).
+
 ---
 
 ## 8. Nightly self-improvement review
@@ -360,6 +375,8 @@ If you use a second agent platform (`{{SECONDARY_PLATFORM}}`), keep CoS as the p
 - Neither platform performs external sends, spending, bookings, or account changes without your explicit approval.
 
 Full playbook: [`playbooks/multi-platform-delegation.md`](../playbooks/multi-platform-delegation.md). Setup pattern: [`setups/cross-platform-agent-bridge.md`](../setups/cross-platform-agent-bridge.md).
+
+With several peers, route by strength: [`playbooks/strength-based-routing.md`](../playbooks/strength-based-routing.md). For a small local peer used as a reviewer, add the [small local model reviewer guard](../setups/small-local-model-reviewer-guard.md).
 
 ---
 
